@@ -46,13 +46,30 @@ Keep this section current: update it in the same change as the work it describes
 ## Agent environment
 
 Agents working here (Muse AI and others) have **a browser with this extension, and nothing else from VTC**.
-- **Not available:** the VTC@HK or VTC@Recode phone apps, a phone, or the student's VTC password.
-- **Never** ask for the password, type it into VTC's page, or store it. The student signs in themselves.
+- **Not available:** the VTC@HK or VTC@Recode phone apps, or a phone.
 - **What an agent can check:**
   - the extension loads and renders (`extension-validation`);
   - VTC's sign-in page accepts the sign-in URL;
-  - with the owner signed in to VTC in that browser, a Renew now or background renewal runs end to end.
+  - once the browser is signed in to VTC, a Renew now or background renewal runs end to end.
 - **Owner-only checks:** anything about the phone, such as whether a renewal signs the VTC@HK app out (open question 3 above). List them in the PR instead of guessing.
+
+### Signing in and the API key
+
+Sign-ins use the owner's own account. If the owner can type into the agent's browser, they do it themselves.
+If they can't, the owner may give the agent the details below in the chat. That applies to that session only,
+and only when a task needs them (a real-account test).
+
+- **CNA address and password** (`studentnumber@stu.vtc.edu.hk`):
+  - Type them only into a VTC or Microsoft sign-in page: `fs.vtc.edu.hk`, `login.vtc.edu.hk` or `login.microsoftonline.com`. Check the address bar first.
+  - On any other domain, stop and tell the owner.
+- **Microsoft Authenticator:** tell the owner at once, with the number shown on the page if there is one, then wait for them to approve on their phone. If it times out, ask before trying again; never retry in a loop.
+- **API key** (`vtct_…`): type it only into the extension's own Settings page, together with the website address, then press Save and allow the site when Chrome asks.
+- **For all of these:**
+  - Never write them into a file, a commit, a pull request, a log or the console.
+  - Never repeat them back.
+  - Don't keep them after the task.
+  - Never ask for them unless the task needs them right now.
+  - Report the domains the sign-in passed through, never full URLs: those can carry codes.
 
 ## Layout
 
@@ -70,7 +87,7 @@ Agents working here (Muse AI and others) have **a browser with this extension, a
 
 ## Rules
 
-- **Privacy:** never log, store, or show the VTC token, the authorization code, the PKCE verifier or the API key.
+- **Privacy:** never log, store, or show the VTC token, the authorization code, the PKCE verifier, the API key or the owner's password.
   - Only the pending tab ID and its verifier sit in `chrome.storage.session` until the redirect arrives.
   - The API key stays in `chrome.storage.local`, never `storage.sync`.
   - The token goes only to `mobile.vtc.edu.hk` and the configured site.
