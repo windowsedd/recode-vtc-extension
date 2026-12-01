@@ -4,12 +4,12 @@
 
 These instructions apply to the whole repository. `README.md` says what the extension does and how to install it.
 
-recode-vtc-extension is a Chrome/Edge extension (Manifest V3) that keeps a student's [VTC Timetable](https://github.com/windowsedd/vtc-timetable) account signed in to VTC. It runs VTC's own student sign-in in the browser, catches the `vtchk://oauth` redirect a website can't receive, exchanges the code for a VTC token and sends it to the site's `POST /api/vtc-token` with the student's API key.
+recode-vtc-extension is a Chrome/Edge extension (Manifest V3) that keeps a student's VTC Timetable account signed in to VTC. It runs VTC's own student sign-in in the browser, catches the `vtchk://oauth` redirect a website can't receive, exchanges the code for a VTC token and sends it to the site's `POST /api/vtc-token` with the student's API key.
 
 Two sibling repositories are the reference. Both are **private**: if you can read them, check their code instead of guessing. If you can't, the facts this extension relies on (client ID, redirect, `loginMobileADFS` form, `/api/vtc-token` statuses, the Moodle link format) are copied into the `renew-flow` skill.
 
-- **windowsedd/vtc-timetable**: the website. `src/app/api/vtc-token/route.ts` is the endpoint this extension calls. Moodle linking lives in `src/lib/moodle-link-core.ts`, `src/lib/moodle-launch.ts` and `src/lib/moodle-reauth.ts`.
-- **windowsedd/recode-vtc-hk**: the VTC@Recode app. `object Adfs` and `loginWithAdfsCode` in `android/app/src/main/java/hk/edu/vtc/recode/data/VtcApi.kt` are the sign-in this extension copies (client ID, redirect, plain PKCE, `loginMobileADFS` form).
+- **vtc-timetable**: the website. `src/app/api/vtc-token/route.ts` is the endpoint this extension calls. Moodle linking lives in `src/lib/moodle-link-core.ts`, `src/lib/moodle-launch.ts` and `src/lib/moodle-reauth.ts`.
+- **recode-vtc-hk**: the VTC@Recode app. `object Adfs` and `loginWithAdfsCode` in `android/app/src/main/java/hk/edu/vtc/recode/data/VtcApi.kt` are the sign-in this extension copies (client ID, redirect, plain PKCE, `loginMobileADFS` form).
 
 ## Status and next steps
 

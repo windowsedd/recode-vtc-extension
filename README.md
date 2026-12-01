@@ -2,7 +2,7 @@
 
 The VTC Timetable browser extension, for Chrome and Edge. The extension itself is in [`extension/`](extension/).
 
-It keeps the [VTC Timetable](https://github.com/windowsedd/vtc-timetable) website's VTC login fresh from Chrome or Edge, without a capture app. It signs in to VTC the way the VTC@HK app does, then sends the VTC token to the student's VTC Timetable account through `POST /api/vtc-token` with their personal API key (`vtct_…`).
+It keeps the VTC Timetable website's VTC login fresh from Chrome or Edge, without a capture app. It signs in to VTC the way the VTC@HK app does, then sends the VTC token to the student's VTC Timetable account through `POST /api/vtc-token` with their personal API key (`vtct_…`).
 
 Unofficial: not made or endorsed by VTC. It uses VTC's sign-in the same way the VTC@HK app does, for the student's own account only.
 
@@ -12,7 +12,7 @@ This is a first test version: it renews the VTC token only. Moodle comes next, o
 
 ## How it works
 
-1. It opens VTC's student sign-in (`fs.vtc.edu.hk/adfs/oauth2/authorize`) with the app's client ID, the `vtchk://oauth` redirect and a fresh plain PKCE verifier, as the VTC@Recode app does ([windowsedd/recode-vtc-hk](https://github.com/windowsedd/recode-vtc-hk), `Adfs` in `android/.../data/VtcApi.kt`).
+1. It opens VTC's student sign-in (`fs.vtc.edu.hk/adfs/oauth2/authorize`) with the app's client ID, the `vtchk://oauth` redirect and a fresh plain PKCE verifier, as the VTC@Recode app does.
 2. The student signs in on VTC's own page. The extension has no content scripts and never reads the page or the password.
 3. VTC answers with a redirect to `vtchk://oauth?code=…`, which a website can't receive. The extension sees it (`webRequest.onBeforeRedirect`, with `tabs.onUpdated` as a fallback) and closes the tab.
 4. It trades the code for a token with `loginMobileADFS` (`userType` 3, a per-browser upper-case `deviceID`) and posts the token to the site, which checks it with VTC and accepts only the student's own account.
