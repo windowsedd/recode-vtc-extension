@@ -1,7 +1,7 @@
 # Prompts
 
-Copy one of these into an AI agent (Muse AI, Claude Code, Codex…) that has this repository and a browser with
-the extension loaded. The agent reads `AGENTS.md` and the skills in `.agents/skills/` first; the prompts only
+Copy one of these into an AI agent (Muse AI, Claude Code, Codex…) that has this repository. Agents can't run the
+extension (Muse Browser can't load extensions), so the real-account test, **1**, is yours, in your own Chrome. The agent reads `AGENTS.md` and the skills in `.agents/skills/` first; the prompts only
 say what to do now.
 
 The agent has no phone. When a task needs your VTC sign-in or your website API key, it follows AGENTS.md
@@ -12,7 +12,7 @@ The agent has no phone. When a task needs your VTC sign-in or your website API k
 
 Either way, you approve Microsoft Authenticator on your phone.
 
-Order: **0** once, then **1**. **2** only after 1 works.
+Order: **0** once, then **1** (you, not an agent). **2** only after 1 works.
 
 ## 0. Start here
 
@@ -39,7 +39,7 @@ Set up and get your bearings. Don't change any code yet.
    - load the repository's extension/ folder unpacked (chrome://extensions → Developer mode → Load unpacked);
    - open the extension's popup, its settings page and its service worker console;
    - use a credential store whose contents you never see.
-   If you can't load the extension, say so and stop there; don't look for a workaround.
+   If you can't load the extension (Muse Browser can't), say so and stop there; don't look for a workaround.
 3. Run extension-validation checks 1-3 (oxlint, the JSON and locale-key checks, and the headless load check in
    English and with LANG_UI=zh-TW). Report each result. If one fails, explain why but don't fix it yet.
 4. In five bullet points or fewer, tell me:
@@ -57,46 +57,42 @@ Rules for this whole project:
 - Say plainly which checks ran and which didn't. Never claim something works unless it ran.
 ```
 
-## 1. Sign in and test VTC renewal
+## 1. Test VTC renewal (you, in your own Chrome)
 
-Everything else waits on this.
+Everything else waits on this. It isn't a prompt: Muse Browser can't load extensions, so you run this yourself
+in Chrome or Edge. You sign in to VTC on your own computer, so your password never goes to an agent.
+
+1. Download https://github.com/windowsedd/recode-vtc-extension/archive/refs/heads/main.zip and unzip it.
+2. Open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, choose **Load unpacked** and
+   pick the `extension` folder inside the unzipped folder.
+3. On the website's **API access** page, create a new API key for this browser. Revoke any key you've pasted
+   into an agent's chat.
+4. Open the extension's **Settings**, keep `https://vtc.windowsed.me`, paste the key, press **Save** and allow
+   the site.
+5. Click the extension's icon and press **Renew now**. Sign in on VTC's page and approve Microsoft
+   Authenticator.
+6. Note:
+   - did the VTC tab close by itself?
+   - what does the popup say?
+7. Press **Renew now** again a minute later: did it finish without asking you to sign in?
+8. Open VTC@HK on your phone: are you still signed in?
+
+If the popup stays on "Renewing…" after you've signed in:
+1. On `chrome://extensions`, click **service worker** under VTC Timetable.
+2. Copy any red errors. They don't contain your token, but check before sharing.
+3. Paste them into prompt 1a.
+
+### 1a. Explain a failed renewal
 
 ```text
-Read AGENTS.md ("Signing in and the API key" especially) and the renew-flow and extension-validation skills.
+Read AGENTS.md and the renew-flow skill. I tested the extension in my own Chrome (PROMPTS.md › 1). Here's what
+happened, and the service worker errors, if any:
 
-Goal: sign this browser in to VTC through Moodle, set up the extension, and confirm VTC renewal works with my
-real account.
+<paste what you saw and any errors here>
 
-1. In the browser that has the extension loaded (load extension/ unpacked if it isn't), open
-   https://moodle.vtc.edu.hk.
-2. Follow it to VTC's sign-in, and tell me each domain it passes through.
-3. Sign in following AGENTS.md "Signing in and the API key": first ask me to take control of your browser and
-   type my CNA address and password myself, and wait until I hand control back. Ask for them in the chat only
-   if I tell you I can't take control and there's no credential store; then enter them only on a VTC or
-   Microsoft sign-in page.
-4. If it asks for Microsoft Authenticator approval, tell me straight away, together with the number shown on the
-   page if there is one. Then wait for me to say I've approved it. If it times out, tell me, and ask before
-   trying again.
-5. Once Moodle has loaded, tell me which Moodle address it ended on (e.g. moodle2425.vtc.edu.hk).
-6. Open the extension's Settings:
-   - keep the website address https://vtc.windowsed.me unless I give you another one;
-   - for the API key (vtct_…), ask me to take control and paste it in myself; ask for it in the chat only if I
-     can't;
-   - press Save, and allow the site when Chrome asks.
-   Check that the popup no longer says "Set up first".
-7. Press Renew now. Because the browser is already signed in, it may finish without asking anything. Tell me:
-   - whether a sign-in form appeared;
-   - whether the tab closed by itself;
-   - what the popup says.
-   If it stayed on "Renewing…", check the service worker console for how VTC's sign-in ended (an HTTP redirect,
-   a script or a form), without printing the code or the token, and say what the extension would need to catch
-   it.
-8. If step 7 worked, run real-account checks 2, 3 and 5 from the extension-validation skill. Check 3 signs the
-   browser out, so do it last, and ask me before signing in again.
-9. Update "Status and next steps" in AGENTS.md with what you found. Leave the phone question (check 4) to me.
-
-Don't change extension code in this task. For the AGENTS.md update, work on a branch and open a pull request
-that lists which checks ran and which didn't.
+Work out why the renewal didn't finish, and propose the smallest fix. If it can't be told from this, say what
+I should look at next in my browser. Don't ask for my password, API key or any token. On a branch, update
+"Status and next steps" in AGENTS.md with the result, and open a pull request with any fix.
 ```
 
 ## 2. Add Moodle renewal
@@ -117,8 +113,8 @@ Goal: the extension also keeps my Moodle token fresh on the VTC Timetable websit
    - post the whole link with its passport;
    - renew inside VTC's 2-hour Moodle window, and only while the browser is signed in to Moodle.
 3. Show Moodle's status in the popup next to VTC's, with the copy in both locales.
-4. Run the extension-validation checks, then test it in this browser. If Moodle needs a sign-in, follow
-   AGENTS.md "Signing in and the API key".
+4. Run the extension-validation checks your environment can run. Then write me a short checklist, like
+   PROMPTS.md › 1, to test Moodle renewal in my own Chrome.
 5. Update "Status and next steps" in AGENTS.md.
 
 Work on a branch and open a pull request.

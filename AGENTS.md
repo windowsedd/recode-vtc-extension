@@ -25,7 +25,8 @@ Keep this section current: update it in the same change as the work it describes
 - In headless Chromium, the extension loads and its worker starts, and the popup and settings render in both languages.
 - VTC's sign-in server accepts the sign-in URL and shows its normal Sign In form.
 
-**Not yet confirmed with a real account (the owner is testing):**
+**Not yet confirmed with a real account.** The owner tests in their own Chrome (`PROMPTS.md` › 1): agents
+can't, because Muse Browser can't load extensions.
 1. That VTC's sign-in ends with an HTTP 302 to `vtchk://oauth?code=…`, which `webRequest.onBeforeRedirect` can see. If it ends with a script or a form, the `tabs.onUpdated` fallback may still catch it; otherwise the catching has to change.
 2. How long the browser's VTC sign-in lasts, which is how long background renewal stays silent.
 3. Whether each renewal's new VTC login (the extension's own `deviceID`) signs the student out of the VTC@HK app on their phone. If it does, automatic renewal has to be rethought, not just retimed.
@@ -50,7 +51,10 @@ Agents working here (Muse AI and others) have **a browser with this extension, a
 - **Muse** (Meta's agent) works in **Muse Browser**, a browser Meta runs for it in a cloud VM.
   - It doesn't share the owner's own Chrome sign-ins.
   - The owner can open it from the chat and take control.
-  - Whether it can load an unpacked extension is unconfirmed: prompt 0 in `PROMPTS.md` checks.
+  - **It can't load this extension** (checked 2026-12-01): `chrome://extensions` doesn't open, so there's no
+    Developer mode or Load unpacked. Don't try again or look for a workaround.
+  - So Muse can work on code and docs and review pull requests, but it can't run the extension or the
+    real-account checks. Those are the owner's, in their own Chrome (`PROMPTS.md` › 1).
   - **If the agent's browser can't load `extension/`:** stop and say so; don't look for a workaround. The owner then loads it in their own Chrome and runs the steps there. Muse's Chrome extension can drive tabs in its own tab group, but this extension's popup and Settings are the owner's to press.
 - Real use is always in the student's own Chrome or Edge. A renewal that works in an agent's VM browser only proves the flow; that browser's VTC session is not the student's.
 - **What an agent can check:**
