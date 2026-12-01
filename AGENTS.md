@@ -25,7 +25,8 @@ Keep this section current: update it in the same change as the work it describes
 - In headless Chromium, the extension loads and its worker starts, and the popup and settings render in both languages.
 - VTC's sign-in server accepts the sign-in URL and shows its normal Sign In form.
 
-**Not yet confirmed with a real account (the owner is testing):**
+**Not yet confirmed with a real account.** The owner tests in their own Chrome (`PROMPTS.md` › 1): agents
+can't, because Muse Browser can't load extensions.
 1. That VTC's sign-in ends with an HTTP 302 to `vtchk://oauth?code=…`, which `webRequest.onBeforeRedirect` can see. If it ends with a script or a form, the `tabs.onUpdated` fallback may still catch it; otherwise the catching has to change.
 2. How long the browser's VTC sign-in lasts, which is how long background renewal stays silent.
 3. Whether each renewal's new VTC login (the extension's own `deviceID`) signs the student out of the VTC@HK app on their phone. If it does, automatic renewal has to be rethought, not just retimed.
@@ -47,6 +48,15 @@ Keep this section current: update it in the same change as the work it describes
 
 Agents working here (Muse AI and others) have **a browser with this extension, and nothing else from VTC**.
 - **Not available:** the VTC@HK or VTC@Recode phone apps, or a phone.
+- **Muse** (Meta's agent) works in **Muse Browser**, a browser Meta runs for it in a cloud VM.
+  - It doesn't share the owner's own Chrome sign-ins.
+  - The owner can open it from the chat and take control.
+  - **It can't load this extension** (checked 2026-12-01): `chrome://extensions` doesn't open, so there's no
+    Developer mode or Load unpacked. Don't try again or look for a workaround.
+  - So Muse can work on code and docs and review pull requests, but it can't run the extension or the
+    real-account checks. Those are the owner's, in their own Chrome (`PROMPTS.md` › 1).
+  - **If the agent's browser can't load `extension/`:** stop and say so; don't look for a workaround. The owner then loads it in their own Chrome and runs the steps there. Muse's Chrome extension can drive tabs in its own tab group, but this extension's popup and Settings are the owner's to press.
+- Real use is always in the student's own Chrome or Edge. A renewal that works in an agent's VM browser only proves the flow; that browser's VTC session is not the student's.
 - **What an agent can check:**
   - the extension loads and renders (`extension-validation`);
   - VTC's sign-in page accepts the sign-in URL;
@@ -55,16 +65,22 @@ Agents working here (Muse AI and others) have **a browser with this extension, a
 
 ### Signing in and the API key
 
-Sign-ins use the owner's own account. If the owner can type into the agent's browser, they do it themselves.
-If they can't, the owner may give the agent the details below in the chat. That applies to that session only,
-and only when a task needs them (a real-account test).
+Sign-ins use the owner's own account. When a task needs one, use the first of these that works:
+
+1. **The owner takes control and types.** Muse: the owner opens Muse Browser from the chat and takes control.
+   The agent says what to type where (CNA address and password on VTC's sign-in page, the API key in the
+   extension's Settings), then waits until the owner hands control back.
+2. **The agent's own credential store, if the model never sees it** (Muse's Secure Credentials Store). Ask the
+   owner to add the CNA sign-in there; never ask them to paste it into the chat for that.
+3. **Last resort, only if the owner says 1 and 2 aren't possible:** the owner gives the details in the chat,
+   for that session only. The rules below apply.
 
 - **CNA address and password** (`studentnumber@stu.vtc.edu.hk`):
   - Type them only into a VTC or Microsoft sign-in page: `fs.vtc.edu.hk`, `login.vtc.edu.hk` or `login.microsoftonline.com`. Check the address bar first.
   - On any other domain, stop and tell the owner.
 - **Microsoft Authenticator:** tell the owner at once, with the number shown on the page if there is one, then wait for them to approve on their phone. If it times out, ask before trying again; never retry in a loop.
 - **API key** (`vtct_…`): type it only into the extension's own Settings page, together with the website address, then press Save and allow the site when Chrome asks.
-- **For all of these:**
+- **For all of these, however they were given:**
   - Never write them into a file, a commit, a pull request, a log or the console.
   - Never repeat them back.
   - Don't keep them after the task.
