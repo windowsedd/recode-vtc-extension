@@ -54,8 +54,9 @@ sign-in: that needs VTC and a real account.
 
 An agent has a browser with this extension and no phone or phone app (see AGENTS.md "Agent environment").
 
-- **In the browser:** checks 1, 2, 3 and 5 can run there once the owner has signed in to VTC in that browser
-  profile. An agent never types the password: the student signs in on VTC's page.
+- **In the browser:** checks 1, 2, 3 and 5 can run there once the browser is signed in to VTC. The sign-in and
+  the API key follow AGENTS.md "Signing in and the API key": the owner either types them in, or gives them to
+  the agent in the chat for that session, and approves Microsoft Authenticator on their phone.
 - **Owner only:** check 4 needs the phone.
 
 List the ones the change touches in the PR, and say which actually ran:
