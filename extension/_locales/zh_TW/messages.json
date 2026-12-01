@@ -1,0 +1,103 @@
+{
+	"extName": {
+		"message": "VTC Timetable"
+	},
+	"extDescription": {
+		"message": "讓 VTC Timetable 保持登入 VTC：更新網站帳戶同步時使用的 VTC 登入。"
+	},
+	"renewNow": {
+		"message": "立即更新"
+	},
+	"openSettings": {
+		"message": "設定"
+	},
+	"statusNever": {
+		"message": "尚未更新。按「立即更新」把你的 VTC 登入傳送到網站。"
+	},
+	"statusOk": {
+		"message": "已傳送 VTC 登入。網站會在你下次瀏覽時用它同步。"
+	},
+	"statusWorking": {
+		"message": "正在更新⋯ 如 VTC 頁面要求，請登入。"
+	},
+	"statusSignin": {
+		"message": "VTC 要求你重新登入。按「立即更新」，然後在 VTC 頁面登入。"
+	},
+	"lastTried": {
+		"message": "上次嘗試：$TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1"
+			}
+		}
+	},
+	"reason_not_set_up": {
+		"message": "請先設定：在「設定」加入網站地址和 API 金鑰。"
+	},
+	"reason_signin_failed": {
+		"message": "VTC 登入未完成。按「立即更新」再試。"
+	},
+	"reason_vtc_unreachable": {
+		"message": "無法連接 VTC。請檢查網絡連線，然後按「立即更新」。"
+	},
+	"reason_vtc_rejected": {
+		"message": "VTC 不接受這次登入。按「立即更新」再試。"
+	},
+	"reason_bad_key": {
+		"message": "網站不接受你的 API 金鑰。請在「API 存取」建立新金鑰，再貼到「設定」。"
+	},
+	"reason_student_mismatch": {
+		"message": "這個 VTC 帳戶不是你網站帳戶連結的帳戶。請用你自己的帳戶登入 VTC。"
+	},
+	"reason_site_permission": {
+		"message": "擴充功能仍未能連接你的網站。請開啟「設定」並按「儲存」以允許。"
+	},
+	"reason_site_unavailable": {
+		"message": "網站未能儲存你的 VTC 登入。請過幾分鐘再試。"
+	},
+	"reason_site_unreachable": {
+		"message": "無法連接網站。請檢查「設定」中的地址和網絡連線。"
+	},
+	"reason_cancelled": {
+		"message": "VTC 登入分頁在完成前已被關閉。"
+	},
+	"settingsTitle": {
+		"message": "VTC Timetable 擴充功能設定"
+	},
+	"settingsIntro": {
+		"message": "擴充功能會在這個瀏覽器登入 VTC，並把 VTC 登入傳送到你的 VTC Timetable 帳戶，讓同步繼續運作。"
+	},
+	"siteLabel": {
+		"message": "網站地址"
+	},
+	"keyLabel": {
+		"message": "API 金鑰"
+	},
+	"keyLink": {
+		"message": "在網站建立 API 金鑰"
+	},
+	"autoLabel": {
+		"message": "每 12 小時自動更新"
+	},
+	"autoHint": {
+		"message": "只要這個瀏覽器仍登入 VTC 便可運作。當 VTC 要求密碼時，圖示會顯示「!」，請按「立即更新」。"
+	},
+	"save": {
+		"message": "儲存"
+	},
+	"saved": {
+		"message": "已儲存。開啟擴充功能並按「立即更新」。"
+	},
+	"siteInvalid": {
+		"message": "請輸入網站的完整地址，以 https:// 開頭。"
+	},
+	"keyInvalid": {
+		"message": "請貼上完整的 API 金鑰，以 vtct_ 開頭。"
+	},
+	"permissionDenied": {
+		"message": "未儲存。擴充功能需要權限連接這個網站。"
+	},
+	"privacyNote": {
+		"message": "你的 API 金鑰只會留在這個瀏覽器。VTC 登入只會傳送到 VTC 和上面的網站，而擴充功能不會看到你的密碼：你是在 VTC 自己的頁面輸入。"
+	}
+}

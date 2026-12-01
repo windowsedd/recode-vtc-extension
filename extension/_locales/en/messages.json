@@ -1,0 +1,103 @@
+{
+	"extName": {
+		"message": "VTC Timetable"
+	},
+	"extDescription": {
+		"message": "Keeps VTC Timetable signed in to VTC: renews the VTC login your website account syncs with."
+	},
+	"renewNow": {
+		"message": "Renew now"
+	},
+	"openSettings": {
+		"message": "Settings"
+	},
+	"statusNever": {
+		"message": "Not renewed yet. Press Renew now to send your VTC login to the website."
+	},
+	"statusOk": {
+		"message": "VTC login sent. The website syncs with it on your next visit."
+	},
+	"statusWorking": {
+		"message": "Renewing… Sign in on the VTC page if it asks."
+	},
+	"statusSignin": {
+		"message": "VTC wants you to sign in again. Press Renew now and sign in on the VTC page."
+	},
+	"lastTried": {
+		"message": "Last tried $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1"
+			}
+		}
+	},
+	"reason_not_set_up": {
+		"message": "Set up first: add your website address and API key in Settings."
+	},
+	"reason_signin_failed": {
+		"message": "VTC's sign-in didn't finish. Press Renew now to try again."
+	},
+	"reason_vtc_unreachable": {
+		"message": "Couldn't reach VTC. Check your connection and press Renew now."
+	},
+	"reason_vtc_rejected": {
+		"message": "VTC didn't accept the sign-in. Press Renew now to try again."
+	},
+	"reason_bad_key": {
+		"message": "The website didn't accept your API key. Create a new one on API access and paste it in Settings."
+	},
+	"reason_student_mismatch": {
+		"message": "That VTC account isn't the one linked to your website account. Sign in to VTC with your own account."
+	},
+	"reason_site_permission": {
+		"message": "The extension can't reach your website yet. Open Settings and press Save to allow it."
+	},
+	"reason_site_unavailable": {
+		"message": "The website couldn't save your VTC login. Try again in a few minutes."
+	},
+	"reason_site_unreachable": {
+		"message": "Couldn't reach the website. Check the address in Settings and your connection."
+	},
+	"reason_cancelled": {
+		"message": "The VTC sign-in tab was closed before it finished."
+	},
+	"settingsTitle": {
+		"message": "VTC Timetable extension settings"
+	},
+	"settingsIntro": {
+		"message": "The extension signs in to VTC in this browser and sends the VTC login to your VTC Timetable account, so syncing keeps working."
+	},
+	"siteLabel": {
+		"message": "Website address"
+	},
+	"keyLabel": {
+		"message": "API key"
+	},
+	"keyLink": {
+		"message": "Create an API key on the website"
+	},
+	"autoLabel": {
+		"message": "Renew automatically every 12 hours"
+	},
+	"autoHint": {
+		"message": "Works while this browser is still signed in to VTC. When VTC wants your password, the icon shows ! and you press Renew now."
+	},
+	"save": {
+		"message": "Save"
+	},
+	"saved": {
+		"message": "Saved. Open the extension and press Renew now."
+	},
+	"siteInvalid": {
+		"message": "Enter the website's full address, starting with https://."
+	},
+	"keyInvalid": {
+		"message": "Paste the whole API key. It starts with vtct_."
+	},
+	"permissionDenied": {
+		"message": "Not saved. The extension needs permission to reach this website."
+	},
+	"privacyNote": {
+		"message": "Your API key stays in this browser. The VTC login goes only to VTC and the website above, and the extension never sees your password: you type it on VTC's own page."
+	}
+}

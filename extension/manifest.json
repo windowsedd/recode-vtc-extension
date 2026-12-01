@@ -1,0 +1,26 @@
+{
+	"manifest_version": 3,
+	"name": "__MSG_extName__",
+	"description": "__MSG_extDescription__",
+	"version": "0.1.0",
+	"default_locale": "en",
+	"icons": {
+		"64": "icons/icon-64.png",
+		"128": "icons/icon-128.png"
+	},
+	"action": {
+		"default_popup": "popup.html",
+		"default_icon": {
+			"64": "icons/icon-64.png",
+			"128": "icons/icon-128.png"
+		}
+	},
+	"options_page": "options.html",
+	"background": {
+		"service_worker": "background.js",
+		"type": "module"
+	},
+	"permissions": ["alarms", "storage", "tabs", "webRequest"],
+	"host_permissions": ["https://fs.vtc.edu.hk/*", "https://mobile.vtc.edu.hk/*"],
+	"optional_host_permissions": ["https://*/*", "http://localhost/*"]
+}
