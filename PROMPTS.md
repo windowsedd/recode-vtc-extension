@@ -4,13 +4,13 @@ Copy one of these into an AI agent (Muse AI, Claude Code, Codex…) that has thi
 the extension loaded. The agent reads `AGENTS.md` and the skills in `.agents/skills/` first; the prompts only
 say what to do now.
 
-The agent has no phone. When a task needs your VTC sign-in or your website API key, it asks you for them in the
-chat, and follows AGENTS.md "Signing in and the API key":
-- it types them only into VTC's or Microsoft's sign-in page and the extension's Settings;
-- it never writes them anywhere;
-- you approve Microsoft Authenticator on your phone.
+The agent has no phone. When a task needs your VTC sign-in or your website API key, it follows AGENTS.md
+"Signing in and the API key":
+1. You take control of its browser (in Muse: open Muse Browser from the chat, take control) and type them yourself.
+2. Or you add the sign-in to Muse's Secure Credentials Store.
+3. Only if neither works, you give them in the chat for that session.
 
-If you can type into the agent's browser yourself, do that instead.
+Either way, you approve Microsoft Authenticator on your phone.
 
 Order: **0** once, then **1**. **2** only after 1 works.
 
@@ -30,12 +30,16 @@ Set up and get your bearings. Don't change any code yet.
    - .agents/skills/extension-validation/SKILL.md;
    - PROMPTS.md;
    - README.md.
-2. Tell me what your environment can actually do. Answer yes or no for each, and try it rather than guessing:
+2. Tell me which browser you're using (Muse Browser, my own Chrome through the Muse extension, or something
+   else). Then tell me what your environment can actually do. Answer yes or no for each, and try it rather than
+   guessing:
    - run shell commands, bun and python3;
    - launch Chromium headless (the validation script needs it);
-   - open a real browser window that I can see and type into;
-   - load an unpacked extension (chrome://extensions → Developer mode → Load unpacked);
-   - open the extension's popup, its settings page and its service worker console.
+   - let me take control of your browser and type into it;
+   - load the repository's extension/ folder unpacked (chrome://extensions → Developer mode → Load unpacked);
+   - open the extension's popup, its settings page and its service worker console;
+   - use a credential store whose contents you never see.
+   If you can't load the extension, say so and stop there; don't look for a workaround.
 3. Run extension-validation checks 1-3 (oxlint, the JSON and locale-key checks, and the headless load check in
    English and with LANG_UI=zh-TW). Report each result. If one fails, explain why but don't fix it yet.
 4. In five bullet points or fewer, tell me:
@@ -66,14 +70,18 @@ real account.
 1. In the browser that has the extension loaded (load extension/ unpacked if it isn't), open
    https://moodle.vtc.edu.hk.
 2. Follow it to VTC's sign-in, and tell me each domain it passes through.
-3. Ask me for my CNA address and password, and enter them only on a VTC or Microsoft sign-in page.
+3. Sign in following AGENTS.md "Signing in and the API key": first ask me to take control of your browser and
+   type my CNA address and password myself, and wait until I hand control back. Ask for them in the chat only
+   if I tell you I can't take control and there's no credential store; then enter them only on a VTC or
+   Microsoft sign-in page.
 4. If it asks for Microsoft Authenticator approval, tell me straight away, together with the number shown on the
    page if there is one. Then wait for me to say I've approved it. If it times out, tell me, and ask before
    trying again.
 5. Once Moodle has loaded, tell me which Moodle address it ended on (e.g. moodle2425.vtc.edu.hk).
 6. Open the extension's Settings:
    - keep the website address https://vtc.windowsed.me unless I give you another one;
-   - ask me for my API key (vtct_…) and paste it in;
+   - for the API key (vtct_…), ask me to take control and paste it in myself; ask for it in the chat only if I
+     can't;
    - press Save, and allow the site when Chrome asks.
    Check that the popup no longer says "Set up first".
 7. Press Renew now. Because the browser is already signed in, it may finish without asking anything. Tell me:
